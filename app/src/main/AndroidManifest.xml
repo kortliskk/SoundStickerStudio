@@ -1,0 +1,30 @@
+
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;queries&gt;
+        &lt;package android:name="com.whatsapp"/&gt;
+        &lt;package android:name="com.whatsapp.w4b"/&gt;
+    &lt;/queries&gt;
+
+    &lt;application
+        android:allowBackup="false"
+        android:label="Sesli Sticker Studio"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:supportsRtl="true"&gt;
+
+        &lt;activity
+            android:name=".MainActivity"
+            android:exported="true"&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN"/&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER"/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+
+        &lt;provider
+            android:name=".StickerProvider"
+            android:authorities="${applicationId}.stickers"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ"
+            android:grantUriPermissions="true"/&gt;
+    &lt;/application&gt;
+&lt;/manifest&gt;
